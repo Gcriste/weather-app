@@ -9,7 +9,7 @@ import buildForecast from './utils/buildForecast';
 
 import './App.css';
 
-const apiKey = process.env.REACT_APP_WEATHER_KEY;
+const weatherUrl = (params) => `/.netlify/functions/weather?${new URLSearchParams(params)}`;
 
 const App = () => {
 	const [cityName, setCityName] = useState('');
@@ -33,7 +33,7 @@ const App = () => {
 		if (cityName) {
 			setLoading(true);
 			fetch(
-				`https://api.openweathermap.org/data/2.5/forecast?q=${cityName}&cnt=${6}&appid=${apiKey}&units=imperial`
+				weatherUrl({ endpoint: 'forecast', q: cityName, cnt: 6 })
 			)
 				.then((response) => response.json())
 				.then((data) => setWeatherFirstData(data))
@@ -49,7 +49,7 @@ const App = () => {
 
 	const handleClickCity = (e) => {
 		let city = e.target.textContent;
-		fetch(`https://api.openweathermap.org/data/2.5/forecast?q=${city}&cnt=${6}&appid=${apiKey}&units=imperial`)
+		fetch(weatherUrl({ endpoint: 'forecast', q: city, cnt: 6 }))
 			.then((response) => response.json())
 			.then((data) => setWeatherFirstData(data));
 	};
@@ -57,10 +57,9 @@ const App = () => {
 	const callOtherRequest = () => {
 		const lat = weatherFirstData.city.coord.lat;
 		const lon = weatherFirstData.city.coord.lon;
-		const base = `lat=${lat}&lon=${lon}&appid=${apiKey}&units=imperial`;
 		Promise.all([
-			fetch(`https://api.openweathermap.org/data/2.5/weather?${base}`).then((response) => response.json()),
-			fetch(`https://api.openweathermap.org/data/2.5/forecast?${base}`).then((response) => response.json())
+			fetch(weatherUrl({ endpoint: 'weather', lat, lon })).then((response) => response.json()),
+			fetch(weatherUrl({ endpoint: 'forecast', lat, lon })).then((response) => response.json())
 		])
 			.then(([current, forecast]) => setWeatherAllData(buildForecast(current, forecast)))
 			.catch((err) => console.error(err));
