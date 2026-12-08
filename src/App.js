@@ -21,7 +21,6 @@ const App = () => {
 	const [loading, setLoading] = useState(false);
 
 
-
 	const handleChange = (e) => {
 		setCityName(e.target.value);
 	};
