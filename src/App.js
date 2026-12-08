@@ -44,7 +44,7 @@ const App = () => {
 			setCityName('');
 		}
 	};
-	console.log(loading);
+
 	const handleClose = () => setShowModal(false);
 
 	const handleClickCity = (e) => {
