@@ -94,6 +94,7 @@ const App = () => {
 		localStorage.setItem('cities', JSON.stringify(previouslySearchedCity));
 	};
 
+	
 	return (
 		<Container className={containerClassName}>
 			<Container className='p-3'>
