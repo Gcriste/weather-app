@@ -20,7 +20,6 @@ const App = () => {
 	const [containerClassName, setContainerClassName] = useState('');
 	const [loading, setLoading] = useState(false);
 
-
 	const handleChange = (e) => {
 		setCityName(e.target.value);
 	};
