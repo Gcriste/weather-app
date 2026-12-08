@@ -15,11 +15,11 @@ SwiperCore.use([Navigation]);
 
 const TwelveHours = ({ weatherAllData }) => {
 	let firstTwelveHours =
-		weatherAllData && weatherAllData?.hourly ? weatherAllData.hourly.filter((item, index) => index < 12) : [];
+		weatherAllData && weatherAllData?.hourly ? weatherAllData.hourly.filter((item, index) => index < 8) : [];
 	return (
 		<Card className='twelve-hour-container'>
 			<Card.Body>
-				<h2>Next Twelve Hours</h2>
+				<h2>Next 24 Hours</h2>
 				<hr></hr>
 				<div className='time-container'>
 					<Swiper

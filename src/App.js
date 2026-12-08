@@ -5,8 +5,11 @@ import Search from './Components/Search';
 import FirstRowAndTwelve from './Components/FirstRowAndTwelve';
 import FiveDays from './Components/FiveDays';
 import ModalContainer from './Components/ModalContainer';
+import buildForecast from './utils/buildForecast';
 
 import './App.css';
+
+const apiKey = process.env.REACT_APP_WEATHER_KEY;
 
 const App = () => {
 	const [cityName, setCityName] = useState('');
@@ -17,7 +20,7 @@ const App = () => {
 	const [containerClassName, setContainerClassName] = useState('');
 	const [loading, setLoading] = useState(false);
 
-	const apiKey = '13119145d21b8c993842cb2808e0a390';
+
 
 	const handleChange = (e) => {
 		setCityName(e.target.value);
@@ -56,9 +59,13 @@ const App = () => {
 	const callOtherRequest = () => {
 		const lat = weatherFirstData.city.coord.lat;
 		const lon = weatherFirstData.city.coord.lon;
-		fetch(`https://api.openweathermap.org/data/2.5/onecall?lat=${lat}&lon=${lon}&appid=${apiKey}&units=imperial`)
-			.then((response) => response.json())
-			.then((data) => setWeatherAllData(data));
+		const base = `lat=${lat}&lon=${lon}&appid=${apiKey}&units=imperial`;
+		Promise.all([
+			fetch(`https://api.openweathermap.org/data/2.5/weather?${base}`).then((response) => response.json()),
+			fetch(`https://api.openweathermap.org/data/2.5/forecast?${base}`).then((response) => response.json())
+		])
+			.then(([current, forecast]) => setWeatherAllData(buildForecast(current, forecast)))
+			.catch((err) => console.error(err));
 	};
 
 	useEffect(() => {

@@ -22,32 +22,7 @@ const FirstRow = ({
 
 	const firstDay = weatherAllData && weatherAllData?.daily ? weatherAllData.daily : [];
 
-	const getSunriseOrMoonriseLabel = (data) => {
-		const response =
-			format(new Date(fromUnixTime(data.current.dt).toString()), 'aaa') === 'am' ? 'Sunrise' : 'Moonrise';
-		return response;
-	};
-	const getSunsetOrMoonsetLabel = (data) => {
-		const response =
-			format(new Date(fromUnixTime(data.current.dt).toString()), 'aaa') === 'am' ? 'Sunset' : 'Moonset';
-		return response;
-	};
-
-	const getSunriseOrMoonrise = (data) => {
-		const response =
-			format(new Date(fromUnixTime(data.current.dt).toString()), 'aaa') === 'am'
-				? format(new Date(fromUnixTime(data.daily[0].sunrise).toString()), 'h:mm aaa')
-				: format(new Date(fromUnixTime(data.daily[0].moonrise).toString()), 'h:mm aaa');
-		return response;
-	};
-
-	const getSunsetOrMoonset = (data) => {
-		const response =
-			format(new Date(fromUnixTime(data.current.dt).toString()), 'aaa') === 'am'
-				? format(new Date(fromUnixTime(data.daily[0].sunset).toString()), 'h:mm aaa')
-				: format(new Date(fromUnixTime(data.daily[0].moonset).toString()), 'h:mm aaa');
-		return response;
-	};
+	const formatTime = (unix) => format(fromUnixTime(unix), 'h:mm aaa');
 
 	return weatherData &&
 		weatherData?.list?.[0].weather?.[0].description &&
@@ -101,18 +76,9 @@ const FirstRow = ({
 													Humidity {weatherData.list[0].main.humidity}%
 												</Accordion.Body>
 												<Accordion.Body className='accordion-override'>
-													UV index {firstDay[0].uvi} of 10
-												</Accordion.Body>
-												<Accordion.Body className='accordion-override'>
 													<Row>
-														<Col sm={6}>
-															{getSunriseOrMoonriseLabel(weatherAllData)}{' '}
-															{getSunriseOrMoonrise(weatherAllData)}
-														</Col>
-														<Col sm={6}>
-															{getSunsetOrMoonsetLabel(weatherAllData)}{' '}
-															{getSunsetOrMoonset(weatherAllData)}
-														</Col>
+														<Col sm={6}>Sunrise {formatTime(firstDay[0].sunrise)}</Col>
+														<Col sm={6}>Sunset {formatTime(firstDay[0].sunset)}</Col>
 													</Row>
 												</Accordion.Body>
 												{/* <Accordion.Body className='accordion-override'>
@@ -188,7 +154,6 @@ const FirstRow = ({
 											</Accordion.Header>
 											<Accordion.Body className='accordion-override'>Wind Speed</Accordion.Body>
 											<Accordion.Body className='accordion-override'>Humidity</Accordion.Body>
-											<Accordion.Body className='accordion-override'>UV index</Accordion.Body>
 											<Accordion.Body className='accordion-override'>
 												<Row>
 													<Col sm={6}>
@@ -261,7 +226,6 @@ const FirstRow = ({
 											</Accordion.Header>
 											<Accordion.Body className='accordion-override'>Wind Speed</Accordion.Body>
 											<Accordion.Body className='accordion-override'>Humidity</Accordion.Body>
-											<Accordion.Body className='accordion-override'>UV index</Accordion.Body>
 											<Accordion.Body className='accordion-override'>
 												<Row>
 													<Col sm={6}>
